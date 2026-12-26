@@ -1,7 +1,6 @@
 import { smooth, span } from "@/lib/gl";
 import { OPEN } from "@/lib/stage";
 import type { Scene } from "./loader-scene";
-import type { Portrait } from "./portrait";
 
 /**
  * The opening for phones where WebGL is switched off, such as an iPhone in Lockdown Mode.
@@ -96,65 +95,5 @@ export async function flatWall(canvas: HTMLCanvasElement): Promise<Scene | null>
     },
     ease() {},
     dispose() {},
-  };
-}
-
-/** The machine burning into the photo, from the forehead outwards. There is no pointer trail here. */
-export function flatPortrait(canvas: HTMLCanvasElement, photo: HTMLImageElement, machine: HTMLImageElement): Portrait | null {
-  const cx = canvas.getContext("2d");
-  if (!cx) return null;
-  const POINTS = 160;
-  const rough = Array.from({ length: POINTS }, () => Math.random());
-  let burn = 1;
-  const draw = () => {
-    const W = canvas.width;
-    const H = canvas.height;
-    cx.clearRect(0, 0, W, H);
-    cx.drawImage(burn < 1 ? machine : photo, 0, 0, W, H);
-    if (burn <= 0 || burn >= 1) return;
-    const reach = Math.max(0, burn * 1.35 - 0.12);
-    const hole = new Path2D();
-    for (let i = 0; i < POINTS; i++) {
-      const a = (i / POINTS) * Math.PI * 2;
-      const n = 0.4 * Math.sin(a * 3 + 1.3) + 0.26 * Math.sin(a * 7 + 0.4) + 0.18 * Math.sin(a * 13 + 2) + 0.3 * (rough[i] - 0.5);
-      const r = (reach + n * Math.min(0.15, reach * 0.3)) * H; // a small hole is nearly round, a big one is ragged
-      hole.lineTo(W * 0.535 + Math.cos(a) * r, H * 0.33 + Math.sin(a) * r);
-    }
-    hole.closePath();
-    cx.save();
-    cx.clip(hole);
-    cx.clearRect(0, 0, W, H);
-    cx.drawImage(photo, 0, 0, W, H);
-    cx.restore();
-    cx.save();
-    cx.globalCompositeOperation = "source-atop"; // the light stays on the figure
-    cx.lineJoin = "round";
-    cx.shadowColor = "rgb(140 84 255)";
-    cx.shadowBlur = H * 0.05;
-    cx.strokeStyle = "rgb(150 96 255 / 0.8)";
-    cx.lineWidth = H * 0.016;
-    cx.stroke(hole);
-    cx.strokeStyle = "rgb(240 232 255 / 0.9)";
-    cx.lineWidth = H * 0.005;
-    cx.stroke(hole);
-    cx.restore();
-  };
-  const size = () => {
-    if (!canvas.clientWidth) return;
-    const dpr = Math.min(2, devicePixelRatio || 1);
-    canvas.width = Math.floor(canvas.clientWidth * dpr);
-    canvas.height = Math.floor(canvas.clientHeight * dpr);
-    draw();
-  };
-  const box = new ResizeObserver(size);
-  box.observe(canvas);
-  size();
-  return {
-    set(b) {
-      if (b === burn) return;
-      burn = b;
-      draw();
-    },
-    dispose: () => box.disconnect(),
   };
 }

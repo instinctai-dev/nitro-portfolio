@@ -56,9 +56,11 @@ export default async function ProjectPage({ params }: Props) {
                     Open the site
                   </a>
                 )}
-                <a className={p.live ? "btn line" : "btn"} href={p.code} target="_blank" rel="noopener noreferrer">
-                  See the code
-                </a>
+                {p.code && (
+                  <a className={p.live ? "btn line" : "btn"} href={p.code} target="_blank" rel="noopener noreferrer">
+                    See the code
+                  </a>
+                )}
               </div>
             </div>
             <div className={s.media} data-long={!p.clip && !first ? "" : undefined}>

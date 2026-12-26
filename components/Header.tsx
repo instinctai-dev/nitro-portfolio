@@ -222,9 +222,6 @@ export function Header() {
           <Link href="/#contact" className="btn" onClick={shut}>
             Start a project
           </Link>
-          <a href={site.cv} className="btn line" download>
-            Download CV
-          </a>
         </div>
       </nav>
     </header>
