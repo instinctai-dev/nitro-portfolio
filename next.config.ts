@@ -2,7 +2,10 @@ import type { NextConfig } from "next";
 
 const config: NextConfig = {
   poweredByHeader: false,
-  images: { formats: ["image/avif", "image/webp"], qualities: [75, 88] },
+  // The whole site is static, so it can be uploaded anywhere: `npm run build` writes it to out/.
+  output: "export",
+  images: { unoptimized: true },
+  trailingSlash: true,
 };
 
 export default config;
