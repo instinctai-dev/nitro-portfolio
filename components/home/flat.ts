@@ -6,8 +6,8 @@ import type { Scene } from "./loader-scene";
  * The opening for phones where WebGL is switched off, such as an iPhone in Lockdown Mode.
  * Same loader and same moments, drawn from pictures: two of the real wall, and the two portraits.
  */
-const WALL = "/intro/wall.webp";
-const LETTERS = "/intro/wall-mn.webp";
+const WALL = (process.env.NEXT_PUBLIC_BASE_PATH ?? "") + "/intro/wall.webp";
+const LETTERS = (process.env.NEXT_PUBLIC_BASE_PATH ?? "") + "/intro/wall-mn.webp";
 /** The wall is this many blocks wide in the pictures. */
 const ACROSS = 12.6 / 0.27;
 

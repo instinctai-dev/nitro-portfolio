@@ -7,12 +7,13 @@ import { smallBuilds } from "@/lib/site";
 import { Stack } from "./Stack";
 import s from "./Projects.module.css";
 
+const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const cards = projects.filter((p) => p.featured);
 const more: { title: string; text: string; href?: string; image?: string; width?: number; height?: number }[] = [
   ...projects
     .filter((p) => !p.featured)
     .map((p) => ({ title: p.title, text: p.summary, href: `/work/${p.slug}`, image: p.shots[0]?.src, width: p.shots[0]?.width, height: p.shots[0]?.height })),
-  ...smallBuilds,
+  ...smallBuilds.map((b) => ({ ...b, image: b.image ? base + b.image : undefined })),
 ];
 
 function Media({ p }: { p: Project }) {

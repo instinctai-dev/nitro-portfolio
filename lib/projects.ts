@@ -23,7 +23,7 @@ export type Project = {
   did: string[];
 };
 
-export const projects: Project[] = [
+const rawProjects: Project[] = [
   {
     slug: "hikaya",
     title: "Hikaya",
@@ -300,6 +300,15 @@ export const projects: Project[] = [
     ],
   },
 ];
+
+/** Every picture gets the base path, so the site works at a domain root and under a project path. */
+const P = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
+export const projects: Project[] = rawProjects.map((p) => ({
+  ...p,
+  shots: p.shots.map((s) => ({ ...s, src: P + s.src })),
+  clip: p.clip ? { ...p.clip, src: P + p.clip.src, poster: P + p.clip.poster } : undefined,
+}));
 
 /** The project's colours as CSS variables, for an element with the class `look` (globals.css). */
 export const lookOf = ({ look }: Project) => ({ "--bg": look.bg, "--fg": look.fg, "--accent": look.glow }) as CSSProperties;

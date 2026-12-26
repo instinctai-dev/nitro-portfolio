@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
 import { stage } from "@/lib/stage";
 import s from "./Hero.module.css";
 
-const PHOTO = "/portrait.webp";
+const PHOTO = (process.env.NEXT_PUBLIC_BASE_PATH ?? "") + "/portrait.webp";
 
 export function Hero() {
   const root = useRef<HTMLElement>(null);
