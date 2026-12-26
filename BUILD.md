@@ -29,7 +29,8 @@ npm run typecheck
 - `public/intro/wall.webp` and `public/intro/wall-mn.webp` — the opening wall and the same wall with the MN letters standing on it. They are 860x2000 and must stay on the same block grid as `lib/mark.ts` (46.67 blocks across), or the flat fallback stops lining up.
 - `app/fonts/*` — DINish and Hubot Sans, both OFL.
 
-## Not done yet
+## Where it is live
 
-- The site has not been built or opened in a browser since the content was replaced. The first run should be a visual pass at 1440 wide and at 390 wide, on the home page, a project page and the contact section.
-- `app/opengraph-image.jpg` is still the reference site's image and has to be replaced.
+- https://instinctai-dev.github.io/nitro-portfolio/ , published from `main` by `.github/workflows/pages.yml`.
+- The site lives under a project path there, so the workflow sets `NEXT_PUBLIC_BASE_PATH=/nitro-portfolio`; the build turns that into `basePath` and `assetPrefix`, and every picture path in the code is prefixed with it. Build it without that variable for a domain root.
+- Checked in a browser at 1440 and at 390 wide, on the home page and on a project page.

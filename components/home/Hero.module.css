@@ -125,9 +125,18 @@
     font-size: 17px;
   }
 
+  /* The card starts right under the subtitle and runs to the bottom of the screen,
+     so no band of empty page sits between the words and the picture. */
   .who {
+    top: calc(var(--h) * 0.11 + 9.4vw + 44px);
+    bottom: 0;
     height: auto;
-    width: min(128vw, var(--h) * 0.66);
+    width: auto;
+    border-radius: 22px 22px 0 0;
+  }
+
+  .who img {
+    object-position: 50% 18%;
   }
 
   .pitch {
